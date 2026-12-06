@@ -376,29 +376,7 @@ class Game:
         self.generation += 1
         time.sleep(0.2)
     
-    def run(self):
-        """Main game loop"""
-        while self.running:
-            self.handle_input()
-            self.player.update()
-            
-            # Check for landing/crash
-            has_landed, is_success = self.check_collision()
-            if has_landed:
-                if is_success:
-                    self.victories += 1
-                    print(f"SUCCESS! Rotation: {self.player.rotation:.0f}°, Speed: {self.player.speed:.2f} m/s")
-                else:
-                    self.defeats += 1
-                    print(f"CRASH! Rotation: {self.player.rotation:.0f}°, Speed: {self.player.speed:.2f} m/s")
-                
-                time.sleep(2)
-                self.reset_game()
-            
-            self.draw()
-            self.clock.tick(60)  # 60 FPS
-        
-        pygame.quit()
+v
 
 
 if __name__ == "__main__":
